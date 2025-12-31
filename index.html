@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  body { 
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0); font-family: 'Poppins', sans-serif; text-align: center; color: #d63384; margin: 0; overflow-x: hidden; }
+  .screen { display: none; min-height: 100vh; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; box-sizing: border-box; }
+  .active { display: flex; }
+  h1 { font-size: 1.8rem; margin-bottom: 20px; text-shadow: 2px 2px #fff; }
+  .card { background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 450px; width: 100%; border: 2px solid #fff; position: relative; }
+  button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 50px; font-size: 1rem; cursor: pointer; margin: 10px; transition: 0.3s; }
+  button:hover { transform: scale(1.05); background: #ff758f; }
+  .moving-btn { position: absolute; z-index: 100; }
+  .photo-frame { width: 100%; height: 250px; background: #fff; border: 8px solid #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin-bottom: 15px; overflow: hidden; }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="https://mr-jat.in/dlod/6239/320" type="audio/mpeg">
+</audio>
+<audio id="bgMusic" loop src="YOUR_SONG_URL_HERE.mp3"></audio>
+<div class="heart-bg" id="heartContainer"></div>
+
+<div id="page1" class="screen active">
+  <div class="card">
+    <h1>Our 2nd Anniversary! 🥂</h1>
+    <p>Wait for it, my cute little responsibility...</p>
+    <div style="font-size: 2.5rem; font-weight: bold; color: #ff4d6d;" id="timer">00:00:00</div>
+    <button onclick="startGift()">Unlock My Heart 🔓</button>
+  </div>
+</div>
+
+<div id="page2" class="screen">
+  <div class="card">
+    <h1>Level 1: The Truth Test</h1>
+    <p>Who is the most "shani" (smart) person in this relationship? 😎</p>
+    <button onclick="nextPage(3)">Obviously Aryan</button>
+    <button id="btn1" onmouseover="moveButton('btn1')">Samruddhi</button>
+  </div>
+</div>
+
+<div id="page3" class="screen">
+  <div class="card">
+    <h1>Level 2: Memory Lane 📸</h1>
+    <div class="photo-frame">
+      <img src="https://i.postimg.cc/BQHjTLcg/f0d85759a5625463a26b5b189a7867c0.avif" alt="Our Memory 1">
+    </div>
+    <p>2nd anniversaryyy... kitiii fast gelyttt years!</p>
+    <button onclick="nextPage(4)">Look at another one →</button>
+  </div>
+</div>
+
+<div id="page4" class="screen">
+  <div class="card">
+    <h1>Level 3: Irritation Meter</h1>
+    <p>How much do you like it when I irritate you?</p>
+    <button onclick="nextPage(5)">I secretly love it 😍</button>
+    <button id="btn2" onmouseover="moveButton('btn2')">I hate it 😤</button>
+  </div>
+</div>
+
+<div id="page5" class="screen">
+  <div class="card">
+    <h1>Level 4: Another One ✨</h1>
+    <div class="photo-frame">
+      <img src="https://i.postimg.cc/FKBF5NVH/IMG-20250505-165746.jpg" alt="Our Memory 2">
+    </div>
+    <p>I love everything abouttt youu.</p>
+    <button onclick="nextPage(6)">One more thing...</button>
+  </div>
+</div>
+
+<div id="page6" class="screen">
+  <div class="card">
+    <h1>Level 5: My Promises 🤞</h1>
+    <p id="promiseText">I promise to always keep irritating you...</p>
+    <button id="promiseBtn" onclick="cyclePromises()">Click for next promise</button>
+  </div>
+</div>
+
+<div id="page7" class="screen">
+  <div class="card">
+    <h1>Final Level: The Bayko Exam</h1>
+    <p>Are you ready for year number 3? 💍</p>
+    <button onclick="nextPage(8)">Yes, forever! 😍</button>
+    <button id="btn3" onmouseover="moveButton('btn3')">Ask me later 😜</button>
+  </div>
+</div>
+
+<div id="page8" class="screen">
+  <div class="card">
+    <h1>Happy Anniversary, My Bayko! ❤️</h1>
+    <p style="text-align: left; line-height: 1.8;">
+      "Hey my cute little responsibilityyyyy, today is ourrr 2nd aniversarryyyyy! Likeee 2 yearssss kitiii fast gelyttt and ktii enjoy kely apnnnn! <br><br>
+      I love being with you, I love talking to you, <b>I love irritating you</b>, I love everything abouttt youu. Your'e my peaceee. I loveee youu verrryyyyy muchh my baykooo!"
+    </p>
+    <p><strong>— Forever yours, Aryan</strong></p>
+  </div>
+</div>
+
+<script>
+  function startGift() {
+   var song = document.getElementById("bgMusic");
+  song.play().catch(function(error) {
+    console.log("Music play was prevented. User needs to interact first.");
+  });
+  nextPage(2); // This moves her to the first quiz level
+  spawnHearts(); // This starts the floating hearts animation
+  }
+
+  function nextPage(num) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+  }
+
+  function moveButton(id) {
+    var btn = document.getElementById(id);
+    btn.classList.add('moving-btn');
+    btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+  }
+
+  let pIndex = 0;
+  const promises = [
+    "I promise to be your peace always. 🕊️",
+    "I promise to always be your Aryan. 😎",
+    "I promise to take care of my responsibility. ❤️"
+  ];
+  function cyclePromises() {
+    pIndex++;
+    if(pIndex < promises.length) {
+      document.getElementById('promiseText').innerText = promises[pIndex];
+    } else {
+      nextPage(7);
+    }
+  }
+
+  function updateTimer() {
+    const target = new Date("Jan 1, 2026 00:00:00").getTime();
+    const diff = target - new Date().getTime();
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('timer').innerHTML = h + "h " + m + "m " + s + "s ";
+  }
+  setInterval(updateTimer, 1000);
+
+  function spawnHearts() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.style.position = 'fixed';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '100vh';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.transition = '4s';
+      heart.style.opacity = '0.7';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.style.top = '-10vh'; }, 100);
+      setTimeout(() => { heart.remove(); }, 4000);
+    }, 400);
+  }
+</script>
+</body>
+</html>
